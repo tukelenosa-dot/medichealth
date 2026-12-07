@@ -1,0 +1,331 @@
+/* Colours for the auth pages. Change these to restyle Register (and Login later). */
+.auth-page {
+  --auth-from: #3f5be8;
+  --auth-to: #7030d8;
+  --auth-accent: #2563eb;
+  --auth-accent-dark: #1d4ed8;
+
+  min-height: 100vh;
+  padding: calc(var(--space) * 4) calc(var(--space) * 2) calc(var(--space) * 6);
+  background: linear-gradient(160deg, var(--auth-from) 0%, var(--auth-to) 100%);
+}
+
+/* ---------- Brand header ---------- */
+.auth-brand {
+  margin-bottom: calc(var(--space) * 3);
+  text-align: center;
+  color: #fff;
+}
+
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+}
+
+.auth-brand h1 {
+  font-size: 1.75rem;
+  line-height: 1.3;
+}
+
+.auth-brand p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Card ---------- */
+.auth-card {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 3);
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+/* ---------- Tabs ---------- */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: calc(var(--space) * 3);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.auth-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: #64748b;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.auth-tab:hover {
+  color: var(--text);
+}
+
+.auth-tab.active {
+  font-weight: 600;
+  color: var(--text);
+  border-bottom-color: var(--auth-accent);
+}
+
+.auth-tab:focus-visible {
+  outline: 3px solid var(--auth-accent);
+  outline-offset: -3px;
+}
+
+/* ---------- Heading ---------- */
+.auth-heading {
+  margin-bottom: calc(var(--space) * 3);
+  text-align: center;
+}
+
+.auth-heading h2 {
+  font-size: 1.375rem;
+}
+
+.auth-heading p {
+  color: #64748b;
+}
+
+/* ---------- Form ---------- */
+.auth-row {
+  display: grid;
+  gap: 0 calc(var(--space) * 1.5);
+}
+
+.auth-field {
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.auth-field label,
+.auth-gender legend {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.auth-field input,
+.auth-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #d9dee7;
+  border-radius: 8px;
+}
+
+.auth-field input::placeholder {
+  color: #8a94a6;
+}
+
+.auth-field input:focus,
+.auth-field select:focus {
+  outline: none;
+  border-color: var(--auth-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.auth-field input[aria-invalid="true"],
+.auth-field select[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.auth-hint {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.auth-error {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--danger);
+}
+
+.auth-alert {
+  margin-bottom: calc(var(--space) * 2);
+  padding: 10px 14px;
+  font-size: 0.9375rem;
+  color: #991b1b;
+  background: #fee2e2;
+  border-radius: 8px;
+}
+
+/* Gender */
+.auth-gender {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+  margin: 0 0 calc(var(--space) * 2);
+  padding: 0;
+  border: 0;
+}
+
+.auth-gender legend {
+  width: 100%;
+  padding: 0;
+}
+
+.auth-gender label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.auth-gender input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--auth-accent);
+}
+
+/* Password with show/hide */
+.auth-password {
+  position: relative;
+}
+
+.auth-password input {
+  padding-right: 72px;
+}
+
+.auth-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  min-width: 56px;
+  min-height: 36px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--auth-accent);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.auth-note {
+  margin-bottom: calc(var(--space) * 2);
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border-radius: 8px;
+}
+
+/* Submit */
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: var(--auth-accent);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.auth-submit:hover {
+  background: var(--auth-accent-dark);
+}
+
+.auth-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.auth-switch {
+  margin-top: calc(var(--space) * 3);
+  text-align: center;
+  font-size: 0.9375rem;
+  color: #64748b;
+}
+
+.auth-switch a {
+  font-weight: 600;
+  color: var(--auth-accent);
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Success screen ---------- */
+.auth-success {
+  padding: calc(var(--space) * 2) 0;
+  text-align: center;
+}
+
+.auth-success h2 {
+  margin: calc(var(--space) * 2) 0 var(--space);
+  font-size: 1.375rem;
+}
+
+.auth-success p {
+  color: #475569;
+}
+
+.auth-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  font-size: 1.75rem;
+  color: #166534;
+  background: #dcfce7;
+  border-radius: 50%;
+}
+
+.auth-id {
+  margin: var(--space) 0;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.auth-success .auth-hint {
+  margin-bottom: calc(var(--space) * 3);
+}
+
+.auth-link-button {
+  margin-top: calc(var(--space) * 3);
+}
+
+/* ---------- Tablet and up (560px) ---------- */
+@media (min-width: 560px) {
+  .auth-card {
+    padding: calc(var(--space) * 5);
+  }
+
+  .auth-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

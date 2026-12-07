@@ -1,0 +1,6 @@
+# The bookable times of day. The React Book page shows the same list.
+SLOT_TIMES = [
+    "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
+    "13:00", "13:30", "14:00", "14:30", "15:00", "15:30",
+    "16:00", "16:30",
+]
