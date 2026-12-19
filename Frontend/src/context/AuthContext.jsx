@@ -7,8 +7,8 @@ export function AuthProvider({ children }) {
   // Restore the signed-in user (if any) when the page loads or refreshes.
   const [user, setUser] = useState(() => api.getSessionUser());
 
-  async function login(role, email, password) {
-    const loggedIn = await api.loginUser(role, email, password);
+  async function login(role, email, password, remember = false) {
+    const loggedIn = await api.loginUser(role, email, password, remember);
     setUser(loggedIn);
     return loggedIn;
   }

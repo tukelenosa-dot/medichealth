@@ -329,3 +329,21 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* "Keep me signed in" checkbox on the Login page */
+.auth-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: calc(var(--space) * 1.5);
+  font-size: 0.9375rem;
+  color: #334155;
+  cursor: pointer;
+}
+
+.auth-remember input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--auth-accent);
+}

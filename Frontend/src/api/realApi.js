@@ -8,16 +8,32 @@ const USER_KEY = "medichealth_user";
 
 /* ---------------- helpers ---------------- */
 
-function saveSession({ access, refresh, user }) {
-  localStorage.setItem(ACCESS_KEY, access);
-  localStorage.setItem(REFRESH_KEY, refresh);
-  localStorage.setItem(USER_KEY, JSON.stringify(toUser(user)));
+// "Keep me signed in" stores the login in localStorage, so it survives closing
+// the browser. Without it the login lives in sessionStorage and ends when the
+// browser (or tab) is closed.
+function getItem(key) {
+  return localStorage.getItem(key) ?? sessionStorage.getItem(key);
+}
+
+// The storage that currently holds the signed-in session.
+function activeStorage() {
+  return localStorage.getItem(REFRESH_KEY) ? localStorage : sessionStorage;
+}
+
+function saveSession({ access, refresh, user }, remember) {
+  clearSession();
+  const target = remember ? localStorage : sessionStorage;
+  target.setItem(ACCESS_KEY, access);
+  target.setItem(REFRESH_KEY, refresh);
+  target.setItem(USER_KEY, JSON.stringify(toUser(user)));
 }
 
 function clearSession() {
-  localStorage.removeItem(ACCESS_KEY);
-  localStorage.removeItem(REFRESH_KEY);
-  localStorage.removeItem(USER_KEY);
+  for (const storage of [localStorage, sessionStorage]) {
+    storage.removeItem(ACCESS_KEY);
+    storage.removeItem(REFRESH_KEY);
+    storage.removeItem(USER_KEY);
+  }
 }
 
 // Django sends snake_case; the React pages use camelCase.
@@ -59,7 +75,7 @@ function readError(data, fallback) {
 }
 
 async function refreshAccessToken() {
-  const refresh = localStorage.getItem(REFRESH_KEY);
+  const refresh = getItem(REFRESH_KEY);
   if (!refresh) return false;
   const response = await fetch(`${API_URL}/api/auth/refresh/`, {
     method: "POST",
@@ -68,14 +84,14 @@ async function refreshAccessToken() {
   });
   if (!response.ok) return false;
   const data = await response.json();
-  localStorage.setItem(ACCESS_KEY, data.access);
-  if (data.refresh) localStorage.setItem(REFRESH_KEY, data.refresh);
+  activeStorage().setItem(ACCESS_KEY, data.access);
+  if (data.refresh) activeStorage().setItem(REFRESH_KEY, data.refresh);
   return true;
 }
 
 async function request(path, { method = "GET", body, auth = true } = {}, retried = false) {
   const headers = { "Content-Type": "application/json" };
-  const token = localStorage.getItem(ACCESS_KEY);
+  const token = getItem(ACCESS_KEY);
   if (auth && token) headers.Authorization = `Bearer ${token}`;
 
   let response;
@@ -119,9 +135,9 @@ async function request(path, { method = "GET", body, auth = true } = {}, retried
 /* ---------------- authentication ---------------- */
 
 export function getSessionUser() {
-  if (!localStorage.getItem(ACCESS_KEY)) return null;
+  if (!getItem(ACCESS_KEY)) return null;
   try {
-    return JSON.parse(localStorage.getItem(USER_KEY));
+    return JSON.parse(getItem(USER_KEY));
   } catch {
     return null;
   }
@@ -147,18 +163,18 @@ export async function registerUser(role, form) {
   return toUser(data);
 }
 
-export async function loginUser(role, email, password) {
+export async function loginUser(role, email, password, remember = false) {
   const data = await request("/api/auth/login/", {
     method: "POST",
     auth: false,
     body: { role, email: email.trim(), password },
   });
-  saveSession(data);
+  saveSession(data, remember);
   return toUser(data.user);
 }
 
 export function logoutUser() {
-  const refresh = localStorage.getItem(REFRESH_KEY);
+  const refresh = getItem(REFRESH_KEY);
   clearSession(); // sign out in the browser straight away
   if (refresh) {
     // Tell the server to blacklist the refresh token. If this fails the user is
@@ -177,8 +193,8 @@ export async function changePassword(userId, currentPassword, newPassword) {
     body: { current_password: currentPassword, new_password: newPassword },
   });
   // The server signed out every old token; keep this device signed in.
-  localStorage.setItem(ACCESS_KEY, data.access);
-  localStorage.setItem(REFRESH_KEY, data.refresh);
+  activeStorage().setItem(ACCESS_KEY, data.access);
+  activeStorage().setItem(REFRESH_KEY, data.refresh);
 }
 
 /* ---------------- doctors ---------------- */

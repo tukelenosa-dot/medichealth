@@ -56,8 +56,13 @@ export function todayString() {
 
 /* ---------------- Authentication ---------------- */
 
+function readSessionId() {
+  const raw = localStorage.getItem(SESSION_KEY) ?? sessionStorage.getItem(SESSION_KEY);
+  return raw ? JSON.parse(raw) : null;
+}
+
 export function getSessionUser() {
-  const id = read(SESSION_KEY, null);
+  const id = readSessionId();
   if (!id) return null;
   const user = read(USERS_KEY, []).find((u) => u.id === id);
   return user ? publicUser(user) : null;
@@ -104,7 +109,7 @@ export async function registerUser(role, form) {
   return publicUser(user);
 }
 
-export async function loginUser(role, email, password) {
+export async function loginUser(role, email, password, remember = false) {
   await delay();
   const users = read(USERS_KEY, []);
   const hash = await hashPassword(password);
@@ -119,7 +124,10 @@ export async function loginUser(role, email, password) {
     );
   }
 
-  write(SESSION_KEY, user.id);
+  // "Keep me signed in" survives closing the browser; otherwise it ends with it.
+  localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
+  (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(user.id));
   return publicUser(user);
 }
 
@@ -142,6 +150,7 @@ export async function changePassword(userId, currentPassword, newPassword) {
 
 export function logoutUser() {
   localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
 }
 
 /* ---------------- Doctors ---------------- */

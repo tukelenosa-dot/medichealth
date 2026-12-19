@@ -17,6 +17,7 @@ export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
+  const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
 
@@ -57,7 +58,7 @@ export default function Login() {
 
     setLoading(true);
     try {
-      const user = await login(role, form.email, form.password);
+      const user = await login(role, form.email, form.password, remember);
       toast.success(`Welcome back, ${user.firstName}.`);
       // Go back to the page they were trying to open, or a sensible default.
       const from = location.state?.from;
@@ -149,6 +150,15 @@ export default function Login() {
               </button>
             </div>
           </Field>
+
+          <label className="auth-remember">
+            <input
+              type="checkbox"
+              checked={remember}
+              onChange={(event) => setRemember(event.target.checked)}
+            />
+            Keep me signed in on this device
+          </label>
 
           <button type="submit" className="auth-submit" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
